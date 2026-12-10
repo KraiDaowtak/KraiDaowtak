@@ -1,0 +1,30 @@
+{
+  "rounds": 6,
+  "browserTier": 1,
+  "targets":[1,4,5],
+  "budgets": [
+    [
+      10,
+      9,
+      8
+    ],
+    [
+      9,
+      8,
+      7
+    ],
+    [
+      8,
+      7,
+      6
+    ]
+  ],
+  "wrongCost": 3,
+  "openingCondition": 0,
+  "openingZones": [
+    2,
+    0,
+    1,
+    2
+  ]
+}

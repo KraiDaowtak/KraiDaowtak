@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "Judge red-cell morphology only in the reading zone (monolayer), where red cells just touch. The thick area makes cells overlap like rouleaux and the feathered edge flattens them so they lose central pallor like spherocytes.",
+      "misconception": "Report whatever shape is seen anywhere on the slide.",
+      "sourceId": "icsh-2015",
+      "section": "Examination of the blood film: assessment in an area where red cells are just touching",
+      "boundary": "simplified",
+      "boundaryNote": "Each field is exactly one zone; real slides grade from thick to thin and a field can straddle zones.",
+      "verification": "Marking a thick or feathered-edge field is rejected; marking the reading zone is accepted.",
+      "dependsOn": []
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "statement": "Match the reading-zone finding to the condition it classically suggests (e.g. schistocytes with MAHA, teardrops with myelofibrosis, Auer rods with AML).",
+      "misconception": "Treat any abnormal-looking cell as equally informative, or name a condition from the artifact.",
+      "sourceId": "smear-card",
+      "section": "Findings table",
+      "boundary": "simplified",
+      "boundaryNote": "Each slide has one dominant finding with one classic association; real smears may show several findings and need clinical and laboratory correlation.",
+      "verification": "Only the call whose condition equals the slide's reading-zone finding is accepted.",
+      "dependsOn": [
+        "K1"
+      ]
+    }
+  ]
+}

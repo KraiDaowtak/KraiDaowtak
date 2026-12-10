@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Please create the game for Hematology cell morphology by using skill Game-Anything\n[clarify reply]\n[options chosen]\nCore play: Smear detective (Recommended) — You're the night-shift lab tech. Scan a blood smear under a microscope with limited scope time, tag the cells you see (target cells, schistocytes, blasts, Auer rods…), and file a call such as 'flag: possible TTP' or 'urgent: suspect APL'. The case outcome follows real morphology-to-diagnosis rules. Built on the investigation template.\nScope: RBC + WBC smear (Recommended) — Adult peripheral blood smear: key RBC shapes and inclusions (spherocytes, target cells, schistocytes, sickle cells, teardrops, Howell-Jolly, basophilic stippling) plus WBC types and key abnormal cells (blasts, Auer rods, hypersegmented neutrophils, atypical lymphs). No bone marrow.\nLook: Ink & Paper (Recommended) — Hand-drawn atlas/textbook feel with stain-like washes; fits a microscope and smear look.\nLanguages: English + Thai — English first with Thai switching (extra translation work; medical terms kept in English where standard).",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "Smear detective",
+      "text": "Viewing a field reveals its smear area; the opening slide's first field is a feathered edge.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "inspect-0"
+        ],
+        "expect": "st === \"playing\" && s.seen[0] && s.record.zones[0] === 2"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "domain",
+      "quote": "follows real morphology-to-diagnosis rules",
+      "text": "Marking a feathered-edge field as the reading zone is rejected and costs the declared moves.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "inspect-0",
+          "link-0"
+        ],
+        "expect": "s.notice === \"edgeRejected\" && s.strikes === 1 && s.time === 5"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "domain",
+      "quote": "file a call",
+      "text": "Marking the reading zone and filing the call that matches its finding reports the slide.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "inspect-0",
+          "inspect-1",
+          "link-1",
+          "accuse-1"
+        ],
+        "expect": "s.good === 1 && s.review === true"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "domain",
+      "quote": "follows real morphology-to-diagnosis rules",
+      "text": "A call that does not match the reading-zone finding is rejected and costs the declared moves.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "inspect-1",
+          "link-1",
+          "accuse-0"
+        ],
+        "expect": "s.notice === \"callRejected\" && s.time === 4"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "RBC + WBC smear",
+      "text": "Slides draw from 14 adult peripheral-smear findings: nine red-cell, one plasma-protein (rouleaux) and four white-cell findings; no bone marrow.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "Ink & Paper",
+      "text": "The bench uses the Ink & Paper pack; cells are drawn in Wright–Giemsa stain colours on paper.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "English + Thai",
+      "text": "English opens first and the language button switches the whole game to Thai and back.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R8",
+      "source": "harness",
+      "assumed": true,
+      "text": "Desktop browser with mouse and keyboard, plus a phone layout; about 8 minutes per shift of six slides.",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ],
+  "ruleSources": [
+    {
+      "id": "icsh-2015",
+      "publisher": "International Council for Standardization in Haematology",
+      "date": "2015-06-01",
+      "url": "https://doi.org/10.1111/ijlh.12327",
+      "summary": "ICSH recommendations for the standardization of nomenclature and grading of peripheral blood cell morphological features (Palmer et al., Int J Lab Hematol 2015;37:287–303).",
+      "scope": "public"
+    },
+    {
+      "id": "smear-card",
+      "publisher": "Game-Anything",
+      "version": "1.0",
+      "file": "design/rulebook.md",
+      "summary": "Bench card: where to read a smear, the two artifact zones and the 14 findings used in this game.",
+      "scope": "public"
+    }
+  ]
+}

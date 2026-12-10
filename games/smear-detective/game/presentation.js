@@ -1,0 +1,1 @@
+export default {"tutorial":{"version":1,"goal":"goal","steps":[{"action":"inspect-0","prompt":"first","confirm":"confirm"},{"action":"inspect-1","prompt":"next","confirm":"openingDone"}]},"cues":null};

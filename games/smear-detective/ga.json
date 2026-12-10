@@ -1,0 +1,435 @@
+{
+  "id": "smear-detective",
+  "title": "Smear Detective",
+  "version": "0.1.0",
+  "engine": "plain",
+  "pipeline": 2,
+  "template": "investigation",
+  "workflow": "investigation",
+  "genre": "Investigation / deduction",
+  "entry": "game/index.html",
+  "domain": "Peripheral blood smear morphology (RBC and WBC) in an adult hematology lab",
+  "knowledgeGoal": "Read red and white cell morphology only in the smear's reading zone and match the finding to the condition it suggests.",
+  "minutes": 8,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "look": {
+    "dimension": "2.5d",
+    "style": "ink-wash",
+    "stylisation": "Dry ink strokes on fibrous paper.",
+    "palette": [
+      "#e3d0a6",
+      "#f5e6c5",
+      "#2e3532",
+      "#9e3b2b",
+      "#ffffff",
+      "#9e3b2b",
+      "#50654c",
+      "#798d7a",
+      "#353d35",
+      "#d9c296"
+    ],
+    "camera": "Tall ink silhouettes and a pale recessional river create distance in a paper theatre.",
+    "conceit": "Ink & Paper"
+  },
+  "life": {
+    "cast": "solo"
+  },
+  "art": {
+    "line": "open",
+    "staging": {
+      "cases": [
+        {
+          "id": "view-field",
+          "seed": 1,
+          "actor": "tech",
+          "prefix": [],
+          "action": "inspect-0"
+        },
+        {
+          "id": "mark-reading",
+          "seed": 1,
+          "actor": "tech",
+          "prefix": [
+            "inspect-0",
+            "inspect-1"
+          ],
+          "action": "link-1"
+        }
+      ]
+    }
+  },
+  "templateStyle": {
+    "pack": "ink-and-paper",
+    "version": 1,
+    "status": "preview"
+  },
+  "i18n": {
+    "default": "en",
+    "locales": [
+      "en",
+      "th"
+    ],
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      }
+    }
+  },
+  "onboarding": {
+    "firstAction": "inspect-0"
+  },
+  "inputWitness": {
+    "version": 2,
+    "cases": [
+      {
+        "id": "first-report",
+        "seed": 1,
+        "events": [
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"inspect-0\"]"
+          },
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"inspect-1\"]"
+          },
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"link-1\"]"
+          },
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"accuse-1\"]"
+          }
+        ],
+        "expect": {
+          "source": "state",
+          "path": [
+            "good"
+          ],
+          "equals": 1
+        }
+      },
+      {
+        "id": "edge-trap",
+        "seed": 1,
+        "events": [
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"inspect-0\"]"
+          },
+          {
+            "kind": "click",
+            "target": "[data-ga-action=\"link-0\"]"
+          }
+        ],
+        "expect": {
+          "source": "state",
+          "path": [
+            "strikes"
+          ],
+          "equals": 1
+        }
+      }
+    ]
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "inspect-0",
+        "seed": 1,
+        "prefix": [],
+        "action": "inspect-0"
+      },
+      {
+        "id": "inspect-1",
+        "seed": 1,
+        "prefix": [],
+        "action": "inspect-1"
+      },
+      {
+        "id": "link-0",
+        "seed": 1,
+        "prefix": [
+          "inspect-0"
+        ],
+        "action": "link-0"
+      },
+      {
+        "id": "link-1",
+        "seed": 1,
+        "prefix": [
+          "inspect-0",
+          "inspect-1"
+        ],
+        "action": "link-1"
+      },
+      {
+        "id": "accuse-0",
+        "seed": 1,
+        "prefix": [
+          "inspect-0",
+          "inspect-1",
+          "link-1"
+        ],
+        "action": "accuse-0"
+      },
+      {
+        "id": "accuse-1",
+        "seed": 1,
+        "prefix": [
+          "inspect-0",
+          "inspect-1",
+          "link-1"
+        ],
+        "action": "accuse-1"
+      },
+      {
+        "id": "next",
+        "seed": 1,
+        "prefix": [
+          "inspect-0",
+          "inspect-1",
+          "link-1",
+          "accuse-1"
+        ],
+        "action": "next"
+      },
+      {
+        "id": "inspect-2",
+        "seed": 1,
+        "prefix": [],
+        "action": "inspect-2"
+      },
+      {
+        "id": "inspect-3",
+        "seed": 1,
+        "prefix": [
+          "inspect-0"
+        ],
+        "action": "inspect-3"
+      },
+      {
+        "id": "accuse-2",
+        "seed": 1,
+        "prefix": [
+          "inspect-0",
+          "inspect-1",
+          "link-1"
+        ],
+        "action": "accuse-2"
+      },
+      {
+        "id": "link-2",
+        "seed": 1,
+        "prefix": [
+          "inspect-2"
+        ],
+        "action": "link-2"
+      },
+      {
+        "id": "link-3",
+        "seed": 1,
+        "prefix": [
+          "inspect-0",
+          "inspect-3"
+        ],
+        "action": "link-3"
+      }
+    ]
+  },
+  "perf": {
+    "seed": 1,
+    "actions": [
+      "inspect-0",
+      "inspect-1",
+      "link-1",
+      "accuse-1",
+      "next"
+    ]
+  },
+  "firstlook": {
+    "en": {
+      "about": "Find the reading zone on each blood smear, then match the cells to the right call.",
+      "goal": [
+        "Report 4 of 6 slides correctly."
+      ],
+      "firstAction": [
+        "View field 1.",
+        "Field 1"
+      ],
+      "confirmed": [
+        "Field 1 is in view."
+      ],
+      "nextAction": [
+        "Now view field 2.",
+        "Field 2"
+      ]
+    },
+    "th": {
+      "about": "หาบริเวณอ่านผลบนสเมียร์เลือดแต่ละแผ่น แล้วจับคู่เซลล์กับผลที่ถูกต้อง",
+      "goal": [
+        "รายงานถูก 4 จาก 6 สไลด์"
+      ],
+      "firstAction": [
+        "ส่องช่องที่ 1",
+        "ช่อง 1"
+      ],
+      "confirmed": [
+        "เห็นช่องที่ 1 แล้ว"
+      ],
+      "nextAction": [
+        "ส่องช่องที่ 2 ต่อ",
+        "ช่อง 2"
+      ]
+    }
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "integer"
+        },
+        "good": {
+          "type": "integer"
+        },
+        "bad": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "time": {
+          "type": "integer"
+        },
+        "budget": {
+          "type": "integer"
+        },
+        "tagged": {
+          "type": "integer"
+        },
+        "verdict": {
+          "type": "integer"
+        },
+        "strikes": {
+          "type": "integer"
+        },
+        "review": {
+          "type": "boolean"
+        },
+        "seen": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "blamed": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "inspect-0": {},
+      "inspect-1": {},
+      "inspect-2": {},
+      "inspect-3": {},
+      "link-0": {},
+      "link-1": {},
+      "link-2": {},
+      "link-3": {},
+      "accuse-0": {},
+      "accuse-1": {},
+      "accuse-2": {},
+      "next": {},
+      "wait": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        0,
+        1,
+        2
+      ],
+      "defaultDifficulty": 2,
+      "scenarios": [
+        "solo"
+      ],
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "reading-zone-morphology-triage",
+        "description": "Find the smear's reading zone under a move budget, reject thick-area and feathered-edge artifacts, and file the call that matches the reading-zone finding.",
+        "eval": {
+          "split": "heldout",
+          "scenario": "solo",
+          "metrics": [
+            "verified success",
+            "slides reported",
+            "artifact strikes"
+          ]
+        },
+        "leakCheck": "Reshuffle unopened fields and future slides while preserving opened fields."
+      }
+    ]
+  },
+  "style": {
+    "pack": "ink-and-paper"
+  }
+}
