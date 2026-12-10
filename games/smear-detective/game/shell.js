@@ -16,7 +16,7 @@ const seed = (Number(query.get('seed')) >>> 0) || 1;
 const dictionary = {};
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fast = query.has('fast');
-let lang = query.get('lang') === 'th' ? 'th' : 'en';
+let lang = location.hash === '#th' || (location.hash !== '#en' && query.get('lang') === 'th') ? 'th' : 'en';
 // ready → playing ⇄ paused → ended. The rules engine is created on load, but nothing advances
 // until the player starts, and nothing advances while paused (see ux-contract.md).
 let flow = 'ready';
@@ -257,7 +257,7 @@ kernel.on((event, action) => {
 ui.locale.onclick = () => {
   lang = lang === 'en' ? 'th' : 'en';
   query.set('lang', lang);
-  history.replaceState(null, '', '?' + query);
+  try { history.replaceState(null, '', '?' + query + '#' + lang); } catch { /* sandboxed frames may refuse */ }
   guidance?.setStrings(tutorialStrings());
   dirty = true;
   draw(lastTime);
